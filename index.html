@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coração Love</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    position:relative;
+    width:600px;
+    height:600px;
+
+    animation: bater 1.5s infinite;
+}
+
+@keyframes bater{
+
+    0%{
+        transform:scale(1);
+    }
+
+    25%{
+        transform:scale(1.1);
+    }
+
+    50%{
+        transform:scale(1);
+    }
+
+    75%{
+        transform:scale(1.1);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}   
+
+.love{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:18px;
+    font-family:Arial, sans-serif;
+    text-shadow:0 0 10px #ff4d6d;
+    animation: piscar 2s infinite;
+}
+.nome{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    color:white;
+
+    font-size:35px;
+
+    font-family:Arial, sans-serif;
+
+    font-weight:bold;
+
+    z-index:10;
+
+    text-shadow:0 0 10px white;
+
+    animation:pulsarNome 1.5s infinite;
+}
+
+@keyframes pulsarNome{
+
+    0%{
+        transform:translate(-50%, -50%) scale(1);
+    }
+
+    50%{
+        transform:translate(-50%, -50%) scale(1.08);
+    }
+
+    100%{
+        transform:translate(-50%, -50%) scale(1);
+    }
+}
+@keyframes piscar{
+    0%{
+        opacity:0.3;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0.3;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="nome">
+Luana Policarpo 
+</div>
+
+<div id="heart"></div>
+
+</div>
+
+<script>
+
+const container = document.getElementById("heart");
+
+for(let t = 0; t < 360; t += 8){
+
+    let rad = t * Math.PI / 180;
+
+    let x = 16 * Math.pow(Math.sin(rad),3);
+    let y =
+        13 * Math.cos(rad)
+        - 5 * Math.cos(2 * rad)
+        - 2 * Math.cos(3 * rad)
+        - Math.cos(4 * rad);
+
+    let text = document.createElement("div");
+
+    text.className = "love";
+
+    text.innerHTML = "I love you";
+
+    text.style.left = (x * 20 + 250) + "px";
+    text.style.top = (-y * 20 + 250) + "px";
+
+    container.appendChild(text);
+}
+
+</script>
+
+</body>
+</html>
